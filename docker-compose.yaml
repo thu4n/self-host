@@ -86,9 +86,10 @@ services:
     image: glanceapp/glance
     container_name: glance
     volumes:
-      -  ./glance/glance.yaml:/app/glance.yml
+      - ./glance/config:/app/config
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.glance.rule=Host(`glance.localhost`)"
@@ -163,6 +164,8 @@ services:
       <<: *rails_env
     networks:
       - sure_net
+    extra_hosts: 
+      - "host.docker.internal:host-gateway"
 
   sure-db:
     image: postgres:16

@@ -1,7 +1,7 @@
 jellyfin/cache
 jellyfin/config
 
-glance/glance.yaml
+glance/config/glance.yml
 
 stirling-pdf/logs
 stirling-pdf/trainingData
